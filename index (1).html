@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa da Pedra — Luciana Rocha</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#faf8f4;color:#2a1f14;min-height:100vh;padding:2rem 1rem}
+.w{max-width:620px;margin:0 auto}
+.hdr{text-align:center;margin-bottom:2rem}
+.hdr h1{font-size:26px;font-weight:500;color:#2a1f14;margin-bottom:.6rem;line-height:1.45}
+.hdr p{font-size:15px;color:#6F4E37;line-height:1.75;opacity:.85}
+.stone-scene{display:flex;flex-direction:column;align-items:center;margin:1rem 0 2rem}
+.stone-label{font-size:11px;color:#8A9A5B;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+.weight-text{font-size:13px;color:#6F4E37;margin-top:.6rem;font-style:italic;min-height:20px}
+.legend{display:flex;justify-content:center;gap:20px;margin-bottom:1.5rem;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:6px;font-size:13px;color:#6F4E37}
+.lb{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.lb1{background:#e8eed8;color:#55682F}
+.lb2{background:#f2e8da;color:#6F4E37}
+.lb3{background:#ddd0c0;color:#4a2e1a}
+.prog-wrap{margin-bottom:1.5rem}
+.prog-t{font-size:12px;color:#8A9A5B;margin-bottom:5px;text-align:center;letter-spacing:.02em}
+.prog-bg{height:4px;background:#e0dbd0;border-radius:99px;overflow:hidden}
+.prog-f{height:4px;background:#55682F;border-radius:99px;transition:width .3s}
+.card{background:#fff;border:1px solid #e5dfd5;border-radius:14px;padding:1.1rem 1.25rem;margin-bottom:10px}
+.stmt{font-size:15px;color:#2a1f14;line-height:1.75;margin-bottom:12px}
+.opts{display:flex;gap:8px}
+.opt{flex:1;padding:9px 4px;border:1px solid #ddd8ce;border-radius:10px;background:#faf8f4;cursor:pointer;font-family:Georgia,serif;font-size:13px;color:#6F4E37;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .15s}
+.opt:hover{background:#f0ece4}
+.opt-n{font-size:17px;font-weight:500}
+.opt.s1{background:#e8eed8;border-color:#8A9A5B;color:#55682F}
+.opt.s2{background:#f2e8da;border-color:#b89060;color:#6F4E37}
+.opt.s3{background:#ddd0c0;border-color:#8a6a4a;color:#4a2e1a}
+.ver-btn{width:100%;margin-top:1.5rem;padding:15px;border-radius:12px;border:none;background:#55682F;color:#f5f2ea;font-family:Georgia,serif;font-size:16px;cursor:pointer;transition:opacity .15s;letter-spacing:.02em}
+.ver-btn:disabled{opacity:.3;cursor:default}
+.ver-btn:not(:disabled):hover{opacity:.85}
+.result{display:none;background:#fff;border:1px solid #e5dfd5;border-radius:20px;padding:2rem 1.5rem;margin-top:1.5rem;text-align:center}
+.res-title{font-size:22px;font-weight:500;color:#2a1f14;margin:1rem 0 .6rem;line-height:1.4}
+.res-desc{font-size:15px;color:#4a3828;line-height:1.85;margin-bottom:1.25rem}
+.res-msg{font-size:14px;color:#5a4838;line-height:1.9;background:#faf8f4;border-radius:12px;padding:1.1rem 1.25rem;text-align:left;margin-bottom:1.5rem;border-left:3px solid #8A9A5B}
+.divider{width:50px;height:1px;background:#e0dbd0;margin:0 auto 1.5rem}
+.cta-txt{font-size:15px;color:#2a1f14;line-height:1.75;margin-bottom:1.25rem;font-style:italic}
+.wpp-btn{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-family:Georgia,serif;font-size:15px;padding:13px 24px;border-radius:10px;text-decoration:none;transition:opacity .15s}
+.wpp-btn:hover{opacity:.88}
+.wpp-svg{width:20px;height:20px;fill:#fff;flex-shrink:0}
+.analista{font-size:13px;color:#8A9A5B;margin-top:1rem;font-style:italic}
+.reiniciar{margin-top:1rem;background:none;border:1px solid #ddd;color:#8A9A5B;font-family:Georgia,serif;font-size:13px;padding:8px 18px;border-radius:8px;cursor:pointer}
+.reiniciar:hover{background:#faf8f4}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="hdr">
+    <h1>Qual é o tamanho da pedra<br>que você carrega?</h1>
+    <p>Para cada afirmativa, escolha o número que mais representa você.<br>Seja honesta — este é um espaço só seu.</p>
+  </div>
+  <div class="stone-scene">
+    <p class="stone-label">seu peso agora</p>
+    <svg id="stone-svg" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" style="width:160px;height:144px;transition:all .5s ease">
+      <defs>
+        <radialGradient id="sg" cx="36%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#c8c0a8" id="sg-l"/>
+          <stop offset="100%" stop-color="#7a6a52" id="sg-d"/>
+        </radialGradient>
+      </defs>
+      <ellipse id="st-shadow" cx="100" cy="158" rx="28" ry="6" fill="#c0b090" opacity="0.25"/>
+      <path id="st-path" d="" fill="url(#sg)"/>
+      <path id="st-shine" d="" fill="#e8e0d0" opacity="0.45"/>
+    </svg>
+    <p class="weight-text" id="weight-text">responda para ver seu peso</p>
+  </div>
+  <div class="legend">
+    <div class="leg"><span class="lb lb1">1</span>Raramente acontece</div>
+    <div class="leg"><span class="lb lb2">2</span>Às vezes acontece</div>
+    <div class="leg"><span class="lb lb3">3</span>Sempre acontece</div>
+  </div>
+  <div class="prog-wrap">
+    <p class="prog-t" id="prog-t">0 de 12 respondidas</p>
+    <div class="prog-bg"><div class="prog-f" id="prog-f" style="width:0%"></div></div>
+  </div>
+  <div id="statements"></div>
+  <button class="ver-btn" id="ver-btn" disabled onclick="mostrarResultado()">Revelar o tamanho da minha pedra</button>
+  <div class="result" id="result">
+    <svg id="res-svg" viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" style="width:210px;height:183px;margin:0 auto;display:block">
+      <defs>
+        <radialGradient id="rg" cx="36%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#c8c0a8" id="rg-l"/>
+          <stop offset="100%" stop-color="#7a6a52" id="rg-d"/>
+        </radialGradient>
+      </defs>
+      <ellipse id="rs-shadow" cx="120" cy="196" rx="40" ry="8" fill="#c0b090" opacity="0.25"/>
+      <path id="rs-path" d="" fill="url(#rg)"/>
+      <path id="rs-shine" d="" fill="#e8e0d0" opacity="0.45"/>
+      <text id="rs-pct" x="120" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#f5f2ea" opacity="0.9"></text>
+    </svg>
+    <p class="res-title" id="res-title"></p>
+    <p class="res-desc" id="res-desc"></p>
+    <div class="res-msg" id="res-msg"></div>
+    <div class="divider"></div>
+    <p class="cta-txt">Você não precisa carregar isso sozinha.<br>Se quiser conversar sobre o que esse mapa revelou, estou aqui.</p>
+    <a class="wpp-btn" id="wpp-link" href="#" target="_blank">
+      <svg class="wpp-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Conversar com Luciana Rocha
+    </a>
+    <p class="analista">Luciana Rocha · Psicanalista Lacaniana</p>
+    <button class="reiniciar" onclick="reiniciar()">Refazer o quiz</button>
+  </div>
+</div>
+<script>
+const afirmativas=["Vivo tentando acompanhar um ritmo que não é meu","Finjo que está tudo bem quando não está","Tento controlar tudo o tempo todo","Não me permito descansar de verdade","Vivo no piloto automático, sem olhar para o que sinto","Adio coisas importantes esperando o 'momento certo'","Cuido de todo mundo, menos de mim","Vivo tentando ser o que esperam de mim","Tenho dificuldade de dizer não","Preciso dar conta de tudo sozinho(a)","Tenho dificuldade de dizer o que sinto","Não me permito errar"];
+const answers=new Array(afirmativas.length).fill(null);
+const PHONE='5532988391550';
+function stone(cx,cy,rx,ry){return `M${cx},${cy+ry} C${cx-rx*.72},${cy+ry} ${cx-rx},${cy+ry*.28} ${cx-rx*.88},${cy-ry*.18} C${cx-rx*.76},${cy-ry*.62} ${cx-rx*.28},${cy-ry} ${cx},${cy-ry} C${cx+rx*.3},${cy-ry} ${cx+rx*.9},${cy-ry*.55} ${cx+rx},${cy-ry*.08} C${cx+rx*1.05},${cy+ry*.38} ${cx+rx*.7},${cy+ry} ${cx},${cy+ry}Z`;}
+function shine(cx,cy,rx,ry){const sx=cx-rx*.2,sy=cy-ry*.58;return `M${sx},${sy+ry*.16} C${sx+rx*.14},${sy-ry*.02} ${sx+rx*.32},${sy} ${sx+rx*.28},${sy+ry*.16} C${sx+rx*.24},${sy+ry*.32} ${sx-rx*.06},${sy+ry*.3} ${sx},${sy+ry*.16}Z`;}
+function updateStone(){
+  const resp=answers.filter(a=>a!==null).length;
+  const partial=answers.reduce((a,b)=>a+(b||0),0);
+  const maxSoFar=resp*3;
+  const pct=maxSoFar>0?partial/maxSoFar:0;
+  const rx=20+(52-20)*pct,ry=rx*.78,cx=100,cy=88;
+  const light=pct<.5?'#c8d0a8':'#c8b898';
+  const dark=pct<.5?'#55682F':'#6F4E37';
+  document.getElementById('sg-l').setAttribute('stop-color',light);
+  document.getElementById('sg-d').setAttribute('stop-color',dark);
+  document.getElementById('st-path').setAttribute('d',stone(cx,cy,rx,ry));
+  document.getElementById('st-shine').setAttribute('d',shine(cx,cy,rx,ry));
+  document.getElementById('st-shadow').setAttribute('rx',Math.round(rx*.65));
+  const labels=['responda para ver seu peso','peso leve','peso moderado','peso considerável','peso intenso','peso muito intenso'];
+  document.getElementById('weight-text').textContent=labels[resp===0?0:Math.min(Math.ceil(pct*5),5)];
+}
+function render(){
+  const container=document.getElementById('statements');
+  container.innerHTML='';
+  afirmativas.forEach((txt,i)=>{
+    const card=document.createElement('div');
+    card.className='card';
+    card.innerHTML=`<p class="stmt">${i+1}. ${txt}</p><div class="opts">${[1,2,3].map(n=>`<button class="opt ${answers[i]===n?'s'+n:''}" onclick="escolher(${i},${n})"><span class="opt-n">${n}</span><span>${n===1?'Raramente':n===2?'Às vezes':'Sempre'}</span></button>`).join('')}</div>`;
+    container.appendChild(card);
+  });
+  const resp=answers.filter(a=>a!==null).length;
+  document.getElementById('prog-f').style.width=Math.round((resp/afirmativas.length)*100)+'%';
+  document.getElementById('prog-t').textContent=resp+' de '+afirmativas.length+' respondidas';
+  document.getElementById('ver-btn').disabled=resp<afirmativas.length;
+  updateStone();
+}
+function escolher(i,n){answers[i]=n;render();}
+function mostrarResultado(){
+  const total=answers.reduce((a,b)=>a+b,0);
+  const pct=Math.round((total/(afirmativas.length*3))*100);
+  let title,desc,msg,rx,ry,lc,dc;
+  if(total<=18){title='Pedra pequena — mas ela está lá';desc='Você já tem alguma consciência do que carrega. Mesmo assim, há padrões que merecem atenção antes de crescerem.';msg='Carregar uma pedra pequena pode parecer suportável — e por isso ela costuma ser ignorada. Mas o peso existe, e ignorá-lo tem um custo silencioso. Falar sobre o que você sente, em análise, é uma forma de não deixar essa pedra crescer sem que você perceba.';rx=54;ry=42;lc='#c8d8a8';dc='#55682F';}
+  else if(total<=27){title='Pedra média — o corpo já sente';desc='Você carrega um peso considerável no dia a dia. Talvez já perceba isso em cansaço, ansiedade ou numa sensação de que algo não está no lugar.';msg='Quando a pedra tem esse tamanho, o esforço para sustentar tudo sozinho(a) começa a cobrar seu preço — no corpo, nas relações, no prazer de viver. A análise é o espaço onde você não precisa carregar nada sozinho(a). É o lugar de falar o que não tem sido dito.';rx=74;ry=58;lc='#c8b898';dc='#6F4E37';}
+  else{title='Pedra pesada — você precisa pousar isso';desc='O peso que você carrega é grande. Muito provavelmente você está exausta(o), mesmo que não se permita reconhecer isso.';msg='Quando chegamos ao limite, o que mais nos mantém presos é a crença de que temos que resolver tudo antes de pedir ajuda. A psicanálise não exige que você "se resolva" antes de começar — ela começa exatamente aí, no ponto em que você está. Você não precisa carregar isso sozinho(a).';rx=94;ry=74;lc='#b09878';dc='#4a2e1a';}
+  const cx=120,cy=108;
+  document.getElementById('rg-l').setAttribute('stop-color',lc);
+  document.getElementById('rg-d').setAttribute('stop-color',dc);
+  document.getElementById('rs-path').setAttribute('d',stone(cx,cy,rx,ry));
+  document.getElementById('rs-shine').setAttribute('d',shine(cx,cy,rx,ry));
+  document.getElementById('rs-shadow').setAttribute('rx',Math.round(rx*.65));
+  document.getElementById('rs-pct').textContent=pct+'%';
+  document.getElementById('rs-pct').setAttribute('y',cy+10);
+  document.getElementById('res-title').textContent=title;
+  document.getElementById('res-desc').textContent=desc;
+  document.getElementById('res-msg').textContent=msg;
+  document.getElementById('wpp-link').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Olá, Luciana! Fiz o mapa da pedra e gostaria de conversar sobre meu resultado.');
+  const box=document.getElementById('result');
+  box.style.display='block';
+  setTimeout(()=>box.scrollIntoView({behavior:'smooth'}),100);
+}
+function reiniciar(){answers.fill(null);document.getElementById('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'});render();}
+render();
+</script>
+</body>
+</html>
